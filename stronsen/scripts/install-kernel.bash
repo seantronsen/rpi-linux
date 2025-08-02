@@ -10,6 +10,7 @@ if [ "$(uname -m)" != "aarch64" ]; then
 	exit 1
 fi
 
+export KERNEL=kernel8
 make -j modules_install
 cp /boot/firmware/$KERNEL.img /boot/firmware/$KERNEL-backup.img
 cp arch/arm64/boot/Image.gz /boot/firmware/$KERNEL.img
