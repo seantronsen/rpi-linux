@@ -1,11 +1,22 @@
 #!/usr/bin/env bash
 
-# MY_LOCALVERSION=-stronsen-99
-CONFIG_NAME=bcm2711_defconfig # rpi4
-# CONFIG_NAME=bcm2712_defconfig# rpi5
-COMMON="ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KERNEL=kernel8"
+SYSTEM_TARGET=rpi5 # rpi4
+MY_LOCALVERSION="stronsen-99"
 
 set -ex
+if [ "${SYSTEM_TARGET}" == "rpi5" ]; then
+	KERNEL=kernel_2712
+	CONFIG_NAME=bcm2712_defconfig
+
+elif [ "${SYSTEM_TARGET}" == "rpi4" ]; then
+	KERNEL=kernel8
+	CONFIG_NAME=bcm2711_defconfig
+else
+	echo "unsupported system target specified: '${SYSTEM_TARGET}'"
+	exit 1
+fi
+
+COMMON="ARCH=arm64 CROSS_COMPILE=aarch64-linux-gnu- KERNEL=${KERNEL}"
 
 # make -j mrproper # unnecessary for standard recompilation
 make -j ${COMMON} "${CONFIG_NAME}"
